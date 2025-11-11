@@ -1,0 +1,91 @@
+<div class="row text-center my-4">
+  <h1>Editar Bici</h1>
+</div>
+
+<div class="container" [attr.aria-busy]="isLoading">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+
+      <div *ngIf="isLoading" class="text-center my-5">
+        <div class="spinner-border" role="status" aria-live="polite">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+      </div>
+
+      <div class="card" *ngIf="!isLoading">
+        <div class="card-body">
+          <form [formGroup]="biciForm" (ngSubmit)="onSubmit()" novalidate>
+
+            <div class="mb-3">
+              <label for="marca" class="form-label">Marca</label>
+              <input id="marca" type="text" class="form-control"
+                     [class.is-invalid]="isFieldInvalid('marca')"
+                     formControlName="marca" placeholder="Ingrese la marca"
+                     autocomplete="organization">
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('marca')">
+                {{ getErrorMessage('marca') }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="modelo" class="form-label">Modelo</label>
+              <input id="modelo" type="text" class="form-control"
+                     [class.is-invalid]="isFieldInvalid('modelo')"
+                     formControlName="modelo" placeholder="Ingrese el modelo"
+                     autocomplete="off">
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('modelo')">
+                {{ getErrorMessage('modelo') }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="color" class="form-label">Color</label>
+              <input id="color" type="text" class="form-control"
+                     [class.is-invalid]="isFieldInvalid('color')"
+                     formControlName="color" placeholder="Ingrese el color"
+                     autocomplete="off">
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('color')">
+                {{ getErrorMessage('color') }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="material" class="form-label">Material</label>
+              <select id="material" class="form-select"
+                      [class.is-invalid]="isFieldInvalid('material')"
+                      formControlName="material">
+                <option *ngFor="let m of materiales" [value]="m">{{ m }}</option>
+              </select>
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('material')">
+                {{ getErrorMessage('material') }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="detalles" class="form-label">Detalles</label>
+              <textarea id="detalles" rows="3" class="form-control"
+                        [class.is-invalid]="isFieldInvalid('detalles')"
+                        formControlName="detalles"
+                        placeholder="Ingrese los detalles adicionales"></textarea>
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('detalles')">
+                {{ getErrorMessage('detalles') }}
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 justify-content-end">
+              <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="isSubmitting">
+                Cancelar
+              </button>
+              <button type="submit" class="btn btn-primary"
+                      [disabled]="isSubmitting || biciForm.invalid">
+                {{ isSubmitting ? 'Actualizando...' : 'Actualizar' }}
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

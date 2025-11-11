@@ -1,0 +1,102 @@
+<div class="row text-center my-4">
+  <h1>Lista de Bicicletas</h1>
+</div>
+
+<div class="container my-5">
+  <div class="row">
+    <div class="col-12 d-flex justify-content-end">
+      <button type="button"
+              class="btn btn-primary shadow-sm"
+              (click)="onAddBici()"
+              aria-label="Agregar una nueva bicicleta">
+        <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>
+        Agregar Bicicleta
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10">
+      <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <caption class="px-2 text-body-secondary">
+              {{ (bicis$ | async)?.length || 0 }} bicicleta(s) registradas
+            </caption>
+            <thead class="table-light">
+              <tr>
+                <th scope="col" abbr="ID">#</th>
+                <th scope="col">Marca</th>
+                <th scope="col">Modelo</th>
+                <th scope="col">Color</th>
+                <th scope="col">Material</th>
+                <th scope="col">Detalles</th>
+                <th scope="col" class="text-end">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (bici of bicis$ | async; track bici.id) {
+              <tr>
+                <th scope="row" class="text-body-secondary">{{ bici.id }}</th>
+                <td class="fw-semibold">{{ bici.marca | titlecase }}</td>
+                <td><code>{{ bici.modelo }}</code></td>
+                <td>{{ bici.color }}</td>
+                <td>
+                  <span class="badge text-uppercase role-badge"
+                        [class.bg-primary-subtle]="bici.material === 'Carbono'"
+                        [class.text-primary-emphasis]="bici.material === 'Carbono'"
+                        [class.border-primary-subtle]="bici.material === 'Carbono'"
+                        [class.bg-success-subtle]="bici.material === 'Aluminio'"
+                        [class.text-success-emphasis]="bici.material === 'Aluminio'"
+                        [class.border-success-subtle]="bici.material === 'Aluminio'"
+                        [class.bg-secondary-subtle]="bici.material === 'Acero'"
+                        [class.text-secondary-emphasis]="bici.material === 'Acero'"
+                        [class.border-secondary-subtle]="bici.material === 'Acero'">
+                    {{ bici.material }}
+                  </span>
+                </td>
+                <td class="text-truncate" style="max-width: 250px">
+                  {{ bici.detalles || '—' }}
+                </td>
+                <td class="text-end d-flex justify-content-end gap-2">
+                  <button type="button"
+                          class="btn btn-warning btn-sm d-inline-flex align-items-center"
+                          (click)="onEditBici(bici.id)"
+                          [disabled]="isDeleting() === bici.id"
+                          aria-label="Editar bicicleta {{ bici.id }}">
+                    <i class="bi bi-pencil me-1" aria-hidden="true"></i>
+                    Editar
+                  </button>
+                  <button type="button"
+                          class="btn btn-danger btn-sm d-inline-flex align-items-center"
+                          (click)="onDeleteBici(bici.id)"
+                          [disabled]="isDeleting() === bici.id"
+                          aria-label="Eliminar bicicleta {{ bici.id }}">
+                    <i class="bi"
+                       [class.bi-hourglass-split]="isDeleting() === bici.id"
+                       [class.bi-trash]="isDeleting() !== bici.id"
+                       aria-hidden="true"></i>
+                    {{ isDeleting() === bici.id ? ' Eliminando...' : ' Eliminar' }}
+                  </button>
+                </td>
+              </tr>
+              } @empty {
+              <tr>
+                <td colspan="7" class="text-center py-5 text-body-secondary">
+                  <i class="bi bi-bicycle" aria-hidden="true"></i>
+                  <div class="mt-2">No hay bicicletas registradas</div>
+                  <button type="button" class="btn btn-link mt-2" (click)="onAddBici()">
+                    Agregar la primera bicicleta
+                  </button>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

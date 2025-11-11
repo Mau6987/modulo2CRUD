@@ -1,0 +1,139 @@
+<h1>{{ 'crear bicicleta' | titlecase }}</h1>
+
+<h2>Formularios Reactivos</h2>
+
+<div class="row container">
+  <div class="col">
+    <form autocomplete="off" [formGroup]="biciForm" (ngSubmit)="onSubmit()" novalidate>
+
+      <div class="mb-3 row">
+        <label for="marca">Marca</label>
+        <div class="col">
+          <input id="marca" type="text" class="form-control"
+                 placeholder="Ej.: Trek, Giant"
+                 formControlName="marca"
+                 [class.is-invalid]="isFieldInvalid('marca')">
+          <span class="form-text text-danger" *ngIf="isFieldInvalid('marca')">
+            {{ getErrorMessage('marca') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="mb-3 row">
+        <label for="modelo">Modelo</label>
+        <div class="col">
+          <input id="modelo" type="text" class="form-control"
+                 placeholder="Ej.: Domane SL6"
+                 formControlName="modelo"
+                 [class.is-invalid]="isFieldInvalid('modelo')">
+          <span class="form-text text-danger" *ngIf="isFieldInvalid('modelo')">
+            {{ getErrorMessage('modelo') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="mb-3 row">
+        <label for="color">Color</label>
+        <div class="col">
+          <input id="color" type="text" class="form-control"
+                 placeholder="Ej.: Negro mate"
+                 formControlName="color"
+                 [class.is-invalid]="isFieldInvalid('color')">
+          <span class="form-text text-danger" *ngIf="isFieldInvalid('color')">
+            {{ getErrorMessage('color') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="mb-3 row">
+        <label for="material">Material</label>
+        <div class="col">
+          <select id="material" class="form-select"
+                  formControlName="material"
+                  [class.is-invalid]="isFieldInvalid('material')">
+            <option *ngFor="let m of materiales" [value]="m">{{ m }}</option>
+          </select>
+          <span class="form-text text-danger" *ngIf="isFieldInvalid('material')">
+            {{ getErrorMessage('material') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="mb-3 row">
+        <label for="detalles">Detalles</label>
+        <div class="col">
+          <textarea id="detalles" rows="3" class="form-control"
+                    placeholder="Notas adicionales (opcional)"
+                    formControlName="detalles"
+                    [class.is-invalid]="isFieldInvalid('detalles')"></textarea>
+          <span class="form-text text-danger" *ngIf="isFieldInvalid('detalles')">
+            {{ getErrorMessage('detalles') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col d-flex gap-2 justify-content-end">
+          <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="isSubmitting">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="isSubmitting || biciForm.invalid">
+            {{ isSubmitting ? 'Guardando...' : 'Guardar' }}
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- Panel de depuración, igual que tu ejemplo -->
+<div class="row mt-5">
+  <div class="col">
+    <span>Valid</span>
+    <pre>{{ biciForm.valid | json }}</pre>
+
+    <span>Pristine</span>
+    <pre>{{ biciForm.pristine | json }}</pre>
+
+    <span>Touched</span>
+    <pre>{{ biciForm.touched | json }}</pre>
+
+    <span>Value</span>
+    <pre>{{ biciForm.value | json }}</pre>
+  </div>
+
+  <div class="col">
+    <span>Errors marca</span>
+    <pre>{{ biciForm.controls.marca.errors | json }}</pre>
+
+    <span>Errors modelo</span>
+    <pre>{{ biciForm.controls.modelo.errors | json }}</pre>
+
+    <span>Errors color</span>
+    <pre>{{ biciForm.controls.color.errors | json }}</pre>
+
+    <span>Errors material</span>
+    <pre>{{ biciForm.controls.material.errors | json }}</pre>
+
+    <span>Errors detalles</span>
+    <pre>{{ biciForm.controls.detalles.errors | json }}</pre>
+  </div>
+
+  <div class="col">
+    <span>Value marca</span>
+    <pre>{{ biciForm.controls.marca.value | json }}</pre>
+
+    <span>Value modelo</span>
+    <pre>{{ biciForm.controls.modelo.value | json }}</pre>
+
+    <span>Value color</span>
+    <pre>{{ biciForm.controls.color.value | json }}</pre>
+
+    <span>Value material</span>
+    <pre>{{ biciForm.controls.material.value | json }}</pre>
+
+    <span>Value detalles</span>
+    <pre>{{ biciForm.controls.detalles.value | json }}</pre>
+  </div>
+</div>
